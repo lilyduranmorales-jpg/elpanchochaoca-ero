@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Panchocha Ocañero — Del Campo a Tu Mesa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EDD8;
+    --warm-white: #FAF6EE;
+    --charcoal: #2A2420;
+    --brown: #5C3D2E;
+    --gold: #C9922A;
+    --gold-light: #E8B85A;
+    --stone: #8C7B6B;
+    --muted: #A09080;
+    --bg: #F9F4EA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(249, 244, 234, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,146,42,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    padding-top: 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: 10%;
+    width: 60vw;
+    height: 80vh;
+    background: radial-gradient(ellipse at center, rgba(201,146,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    color: var(--charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,146,42,0.25);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: var(--charcoal);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--charcoal);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-emblem {
+    width: min(420px, 90%);
+    height: min(420px, 90%);
+    position: relative;
+  }
+
+  .emblem-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201,146,42,0.2);
+    border-radius: 50%;
+    animation: spin-slow 30s linear infinite;
+  }
+
+  .emblem-ring-2 {
+    position: absolute;
+    inset: 15%;
+    border: 1.5px solid rgba(201,146,42,0.35);
+    border-radius: 50%;
+    animation: spin-slow 20s linear infinite reverse;
+  }
+
+  .emblem-center {
+    position: absolute;
+    inset: 20%;
+    background: var(--charcoal);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(42,36,32,0.3);
+  }
+
+  .emblem-center-text {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .emblem-el {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  .emblem-main {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .emblem-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .wheat-icon { color: var(--gold); font-size: 1.4rem; margin-bottom: 6px; }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Decorative wheat dashes */
+  .emblem-dots {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+  }
+
+  .emblem-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform-origin: center;
+  }
+
+  /* ── BAND ── */
+  .band {
+    background: var(--charcoal);
+    padding: 1rem 4rem;
+    overflow: hidden;
+  }
+
+  .band-inner {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+
+  .band-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.8;
+  }
+
+  .band-sep { color: var(--gold); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION GENERAL ── */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── NOSOTROS ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--charcoal);
+    padding: 3rem;
+    position: relative;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(201,146,42,0.3);
+    pointer-events: none;
+  }
+
+  .about-card-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+
+  .about-card-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  .about-card-attr {
+    margin-top: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── MENÚ ── */
+  #menu {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  #menu .section-title { color: var(--cream); }
+
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .menu-filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.2rem;
+    background: transparent;
+    border: 1px solid rgba(249,244,234,0.2);
+    color: rgba(249,244,234,0.5);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--charcoal);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5px;
+  }
+
+  .menu-item {
+    background: rgba(249,244,234,0.04);
+    padding: 2rem;
+    border: 1px solid rgba(249,244,234,0.07);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .menu-item:hover {
+    background: rgba(201,146,42,0.08);
+  }
+
+  .menu-item:hover::before { transform: scaleX(1); }
+
+  .menu-item-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-item-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: rgba(249,244,234,0.5);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .menu-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .menu-item-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ── EXPERIENCIA / FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .feature {
+    padding: 3rem 2rem;
+    background: var(--warm-white);
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .feature:hover {
+    background: var(--cream);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(42,36,32,0.08);
+  }
+
+  .feature-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.7rem;
+  }
+
+  .feature-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ── UBICACIÓN ── */
+  #ubicacion {
+    background: var(--warm-white);
+  }
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .location-info { }
+
+  .location-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(140,123,107,0.15);
+  }
+
+  .location-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .location-icon {
+    width: 40px; height: 40px;
+    background: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .location-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .location-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--charcoal);
+    line-height: 1.5;
+  }
+
+  /* Map mock */
+  .map-mock {
+    height: 380px;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,42,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,42,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .map-pin-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .map-pin {
+    width: 50px; height: 50px;
+    background: var(--gold);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    margin: 0 auto 1rem;
+    box-shadow: 0 0 0 6px rgba(201,146,42,0.2),
+                0 0 0 12px rgba(201,146,42,0.08);
+  }
+
+  .map-label {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .map-sub {
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(249,244,234,0.5);
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  /* ── PEDIDO ── */
+  #pedido {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .order-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .order-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .order-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .order-option {
+    padding: 2rem 1.5rem;
+    background: var(--warm-white);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+  }
+
+  .order-option:hover, .order-option.selected {
+    border-color: var(--gold);
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(201,146,42,0.12);
+  }
+
+  .order-opt-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+
+  .order-opt-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+  }
+
+  .order-opt-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem 4rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(249,244,234,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-brand-name span { color: var(--gold); }
+
+  .footer-brand-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(249,244,234,0.4);
+    line-height: 1.7;
+    max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 0.7rem;
+  }
+
+  .footer-col ul li a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(249,244,234,0.5);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    color: rgba(249,244,234,0.25);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(249,244,234,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: rgba(249,244,234,0.4);
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,146,42,0.08);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; padding-top: 6rem; text-align: center; }
+    .hero-sub { max-width: 100%; }
+    .hero-ctas { justify-content: center; }
+    .hero-visual { height: 40vh; }
+    section { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .location-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .order-options { grid-template-columns: 1fr; }
+    .menu-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">El <span>Panchocha</span> Ocañero</a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#pedido">Pedir</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Panadería Artesanal · Ocaña</div>
+    <h1>Del <em>campo</em><br>a tu mesa</h1>
+    <p class="hero-sub">Tradición ocañera en cada hogaza. Pan hecho a mano, con amor, con historia, con el sabor que nunca olvidas.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Ver Menú ↓</a>
+      <a href="#pedido" class="btn-outline">Hacer Pedido</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-emblem">
+      <div class="emblem-ring"></div>
+      <div class="emblem-ring-2"></div>
+      <div class="emblem-center">
+        <div class="emblem-center-text">
+          <div class="wheat-icon">🌾</div>
+          <div class="emblem-el">El</div>
+          <div class="emblem-main">Panchocha</div>
+          <div class="emblem-sub">Ocañero</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-inner">
+    <span class="band-item">🌾 Pan Artesanal</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">☕ Café de Origen</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">🍞 Recetas Tradicionales</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">🏡 Sabor de Ocaña</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">🌾 Pan Artesanal</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">☕ Café de Origen</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">🍞 Recetas Tradicionales</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">🏡 Sabor de Ocaña</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">🌾 Pan Artesanal</span>
+    <span class="band-sep">·</span>
+    <span class="band-item">☕ Café de Origen</span>
+    <span class="band-sep">·</span>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about">
+    <div class="about-text fade-up">
+      <div class="section-tag">Nuestra Historia</div>
+      <h2 class="section-title">Una tradición que <em>sabe</em> a hogar</h2>
+      <p>El Panchocha Ocañero nació del amor por los sabores de siempre. Cada pan que horneamos lleva consigo décadas de tradición ocañera, ingredientes del campo y las manos de quienes creen que lo artesanal nunca pasa de moda.</p>
+      <p>Desde nuestro horno hasta tu mesa, cada bocado es un viaje al corazón de la región Norte de Santander.</p>
+      <div class="about-stats">
+        <div class="stat fade-up fade-up-delay-1">
+          <div class="stat-num">+20</div>
+          <div class="stat-label">Variedades de pan</div>
+        </div>
+        <div class="stat fade-up fade-up-delay-2">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Hecho a mano</div>
+        </div>
+        <div class="stat fade-up fade-up-delay-3">
+          <div class="stat-num">Fresco</div>
+          <div class="stat-label">Todos los días</div>
+        </div>
+        <div class="stat fade-up fade-up-delay-1">
+          <div class="stat-num">❤️</div>
+          <div class="stat-label">Con amor ocañero</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual fade-up fade-up-delay-2">
+      <div class="about-card">
+        <div class="about-card-quote">"</div>
+        <div class="about-card-text">El buen pan no necesita adornos. Solo harina, agua, tiempo y el alma de quien lo amasa.</div>
+        <div class="about-card-attr">— El Panchocha Ocañero</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-tag" style="color:var(--gold-light)">Lo que horneamos</div>
+      <h2 class="section-title">Nuestro <em>Menú</em></h2>
+    </div>
+    <div class="menu-filters">
+      <button class="filter-btn active" onclick="filterMenu(this,'all')">Todo</button>
+      <button class="filter-btn" onclick="filterMenu(this,'pan')">Panes</button>
+      <button class="filter-btn" onclick="filterMenu(this,'bebida')">Bebidas</button>
+      <button class="filter-btn" onclick="filterMenu(this,'dulce')">Dulces</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-item" data-cat="pan">
+      <div class="menu-item-badge">Popular</div>
+      <div class="menu-item-icon">🍞</div>
+      <div class="menu-item-name">Panchocha Clásica</div>
+      <div class="menu-item-desc">Nuestro pan insignia. Corteza dorada, miga suave, receta de siempre.</div>
+      <div class="menu-item-price">$2.500</div>
+    </div>
+
+    <div class="menu-item" data-cat="pan">
+      <div class="menu-item-icon">🫓</div>
+      <div class="menu-item-name">Pan de Queso</div>
+      <div class="menu-item-desc">Con queso costeño derretido en cada bocado. Caliente y esponjoso.</div>
+      <div class="menu-item-price">$3.000</div>
+    </div>
+
+    <div class="menu-item" data-cat="pan">
+      <div class="menu-item-badge">Nuevo</div>
+      <div class="menu-item-icon">🥖</div>
+      <div class="menu-item-name">Baguette Ocañero</div>
+      <div class="menu-item-desc">Crujiente por fuera, esponjoso por dentro. Perfecto para acompañar.</div>
+      <div class="menu-item-price">$4.000</div>
+    </div>
+
+    <div class="menu-item" data-cat="dulce">
+      <div class="menu-item-icon">🍰</div>
+      <div class="menu-item-name">Mantecada Tradicional</div>
+      <div class="menu-item-desc">Dulce, húmeda y con ese aroma de horno de leña que no se olvida.</div>
+      <div class="menu-item-price">$2.800</div>
+    </div>
+
+    <div class="menu-item" data-cat="dulce">
+      <div class="menu-item-badge">Favorito</div>
+      <div class="menu-item-icon">🧁</div>
+      <div class="menu-item-name">Roscón de Guayaba</div>
+      <div class="menu-item-desc">Relleno de bocadillo del Valle, espolvoreado con azúcar.</div>
+      <div class="menu-item-price">$3.500</div>
+    </div>
+
+    <div class="menu-item" data-cat="bebida">
+      <div class="menu-item-icon">☕</div>
+      <div class="menu-item-name">Café Tinto</div>
+      <div class="menu-item-desc">Café colombiano de altura. Negro, fuerte y con historia.</div>
+      <div class="menu-item-price">$1.500</div>
+    </div>
+
+    <div class="menu-item" data-cat="bebida">
+      <div class="menu-item-icon">🥛</div>
+      <div class="menu-item-name">Chocolate Caliente</div>
+      <div class="menu-item-desc">Con leche entera y pastilla de chocolate. Para mojar el pan.</div>
+      <div class="menu-item-price">$3.000</div>
+    </div>
+
+    <div class="menu-item" data-cat="pan">
+      <div class="menu-item-icon">🫔</div>
+      <div class="menu-item-name">Pan Integral</div>
+      <div class="menu-item-desc">De trigo entero, nutritivo y con semillas tostadas. Opción saludable.</div>
+      <div class="menu-item-price">$3.200</div>
+    </div>
+
+    <div class="menu-item" data-cat="dulce">
+      <div class="menu-item-icon">🍯</div>
+      <div class="menu-item-name">Almojábana</div>
+      <div class="menu-item-desc">Con maíz y cuajada fresca. Receta que viene de las abuelas.</div>
+      <div class="menu-item-price">$2.000</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="fade-up" style="max-width:600px">
+    <div class="section-tag">Por qué elegirnos</div>
+    <h2 class="section-title">Una experiencia <em>diferente</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature fade-up">
+      <div class="feature-icon">🌅</div>
+      <div class="feature-title">Pan fresco cada mañana</div>
+      <div class="feature-desc">Horneamos desde las 5 AM para que tu desayuno siempre tenga el mejor pan del día.</div>
+    </div>
+    <div class="feature fade-up fade-up-delay-1">
+      <div class="feature-icon">🌾</div>
+      <div class="feature-title">Ingredientes del campo</div>
+      <div class="feature-desc">Trabajamos con productores locales de la región. Del campo a tu mesa, sin intermediarios.</div>
+    </div>
+    <div class="feature fade-up fade-up-delay-2">
+      <div class="feature-icon">🤝</div>
+      <div class="feature-title">Atención con calidez</div>
+      <div class="feature-desc">En El Panchocha eres parte de la familia. Te recibimos como en casa, siempre.</div>
+    </div>
+    <div class="feature fade-up">
+      <div class="feature-icon">📦</div>
+      <div class="feature-title">Pedidos especiales</div>
+      <div class="feature-desc">Para cumpleaños, eventos o reuniones. Hacemos panes y tortas personalizadas.</div>
+    </div>
+    <div class="feature fade-up fade-up-delay-1">
+      <div class="feature-icon">🏡</div>
+      <div class="feature-title">Espacio para quedarte</div>
+      <div class="feature-desc">Un lugar tranquilo, cálido y bonito donde disfrutar tu pan con calma.</div>
+    </div>
+    <div class="feature fade-up fade-up-delay-2">
+      <div class="feature-icon">🌱</div>
+      <div class="feature-title">Sin conservantes</div>
+      <div class="feature-desc">Todo natural. Nada de conservantes ni aditivos artificiales. Solo lo que la tierra da.</div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <div class="fade-up">
+    <div class="section-tag">Encuéntranos</div>
+    <h2 class="section-title">Ven a <em>visitarnos</em></h2>
+  </div>
+  <div class="location-grid">
+    <div class="location-info fade-up">
+      <div class="location-item">
+        <div class="location-icon">📍</div>
+        <div>
+          <div class="location-label">Dirección</div>
+          <div class="location-value">Calle Principal, Centro<br>Ocaña, Norte de Santander</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <div class="location-icon">🕐</div>
+        <div>
+          <div class="location-label">Horarios</div>
+          <div class="location-value">Lunes – Sábado: 6:00 AM – 8:00 PM<br>Domingos: 6:00 AM – 2:00 PM</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <div class="location-icon">📱</div>
+        <div>
+          <div class="location-label">Contacto</div>
+          <div class="location-value">WhatsApp: +57 300 000 0000<br>Instagram: @panchocha_ocanero</div>
+        </div>
+      </div>
+      <a href="#pedido" class="btn-primary" style="margin-top:0.5rem">Hacer un Pedido →</a>
+    </div>
+    <div class="map-mock fade-up fade-up-delay-1">
+      <div class="map-grid-lines"></div>
+      <div class="map-pin-container">
+        <div class="map-pin"></div>
+        <div class="map-label">El Panchocha Ocañero</div>
+        <div class="map-sub">Ocaña, Norte de Santander</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="order-wrap">
+    <div class="fade-up">
+      <div class="section-tag" style="justify-content:center">¿Tienes antojo?</div>
+      <h2 class="section-title">Haz tu <em>pedido</em></h2>
+    </div>
+    <p class="order-desc fade-up">Elige cómo prefieres recibir tu pan. Pasas por aquí o te lo llevamos. El sabor de Ocaña, como tú lo quieras.</p>
+    <div class="order-options fade-up">
+      <div class="order-option selected" onclick="selectOption(this)">
+        <div class="order-opt-icon">🏪</div>
+        <div class="order-opt-title">Recoger en tienda</div>
+        <div class="order-opt-desc">Pasa por aquí y te lo tenemos listo y calientito.</div>
+      </div>
+      <div class="order-option" onclick="selectOption(this)">
+        <div class="order-opt-icon">🛵</div>
+        <div class="order-opt-title">A domicilio</div>
+        <div class="order-opt-desc">Te lo llevamos directo a tu puerta. Pedido mínimo aplica.</div>
+      </div>
+    </div>
+    <a href="https://wa.me/573000000000?text=Hola!%20Quiero%20hacer%20un%20pedido%20en%20El%20Panchocha%20Ocañero%20🍞" 
+       class="btn-primary fade-up" 
+       target="_blank"
+       style="display:inline-flex; font-size:1rem; padding:1rem 2.5rem;">
+      Pedir por WhatsApp 💬
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">El <span>Panchocha</span> Ocañero</div>
+      <div class="footer-brand-desc">Panadería artesanal de tradición ocañera. Del campo a tu mesa, con amor y con historia.</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Menú</div>
+      <ul>
+        <li><a href="#menu">Panes</a></li>
+        <li><a href="#menu">Bebidas</a></li>
+        <li><a href="#menu">Dulces</a></li>
+        <li><a href="#pedido">Pedidos Especiales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">La Panadería</div>
+      <ul>
+        <li><a href="#nosotros">Nuestra Historia</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#pedido">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Síguenos</div>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 El Panchocha Ocañero · Todos los derechos reservados</div>
+    <div class="footer-social">
+      <a href="#" class="social-btn">ig</a>
+      <a href="#" class="social-btn">fb</a>
+      <a href="#" class="social-btn">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+        item.style.opacity = '0';
+        setTimeout(() => item.style.opacity = '1', 50);
+        item.style.transition = 'opacity 0.4s ease';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Order option select
+  function selectOption(el) {
+    document.querySelectorAll('.order-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 30px rgba(42,36,32,0.1)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
